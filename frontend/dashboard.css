@@ -654,3 +654,36 @@
         scroll-behavior: auto !important;
     }
 }
+/* Dashboard navigation and alignment fix */
+
+html {
+    scroll-padding-top: 90px;
+}
+
+.dashboard-page [id] {
+    scroll-margin-top: 10px;
+}
+
+.dashboard-page .sidebar nav a {
+    padding: 10px 12px;
+    margin-bottom: 2px;
+}
+
+.dashboard-page .nav-label {
+    margin: 15px 12px 8px;
+}
+
+.dashboard-page .balance-card,
+.dashboard-page .virtual-card {
+    min-height: 220px;
+    padding: 24px;
+}
+
+.dashboard-page .balance-card h2 {
+    margin: 16px 0 22px;
+}
+
+.dashboard-page .sidebar {
+    scrollbar-width: thin;
+    scrollbar-color: #35465b transparent;
+}
