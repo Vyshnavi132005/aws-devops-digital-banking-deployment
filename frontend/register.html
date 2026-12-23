@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaBank | Create Account</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+    <div class="auth-layout">
+
+        <section class="brand-panel">
+            <div class="brand">NovaBank</div>
+            <span class="eyebrow">YOUR DIGITAL BANK</span>
+
+            <h1>Your money.<br>Your control.</h1>
+
+            <p>Start your digital banking journey
+               with NovaBank today.</p>
+
+            <div class="brand-features">
+                <p>✓ Unique account number</p>
+                <p>✓ Instant virtual debit card</p>
+                <p>✓ Easy account management</p>
+                <p>✓ Credit and debit notifications</p>
+            </div>
+
+            <small>AWS & DevOps Portfolio Project</small>
+        </section>
+
+        <section class="auth-panel">
+            <div class="auth-card">
+
+                <span class="eyebrow">GET STARTED</span>
+                <h2>Create your account</h2>
+                <p>Join the NovaBank digital experience.</p>
+
+                <form id="registerForm">
+
+                    <label for="full_name">Full name</label>
+                    <input type="text" id="full_name"
+                           maxlength="100"
+                           placeholder="Enter your name"
+                           required>
+
+                    <label for="email">Email address</label>
+                    <input type="email" id="email"
+                           maxlength="150"
+                           placeholder="Enter your email"
+                           required>
+
+                    <label for="password">Password</label>
+                    <input type="password" id="password"
+                           minlength="8" maxlength="128"
+                           autocomplete="new-password"
+                           placeholder="Minimum 8 characters"
+                           required>
+
+                    <button type="submit" class="primary-btn">
+                        Create Account
+                    </button>
+
+                    <p id="message" role="status"></p>
+
+                </form>
+
+                <p class="auth-link">
+                    Already have an account?
+                    <a href="index.html">Sign in</a>
+                </p>
+
+                <div class="demo-notice">
+                    Demo application. Do not use real
+                    banking credentials or sensitive data.
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
