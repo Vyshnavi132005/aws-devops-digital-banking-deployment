@@ -1,0 +1,12 @@
+[Unit]
+Description=NovaBank Continuous Deployment
+After=network-online.target docker.service k3s.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+Environment=HOME=/home/ubuntu
+WorkingDirectory=/home/ubuntu/aws-devops-digital-banking-deployment
+ExecStart=/home/ubuntu/novabank-cd/deploy.sh
+TimeoutStartSec=900
