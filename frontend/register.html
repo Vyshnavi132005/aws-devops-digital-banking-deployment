@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,79 +7,44 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="auth-page">
-
     <div class="auth-layout">
-
         <section class="brand-panel">
             <div class="brand">NovaBank</div>
             <span class="eyebrow">YOUR DIGITAL BANK</span>
-
             <h1>Your money.<br>Your control.</h1>
-
-            <p>Start your digital banking journey
-               with NovaBank today.</p>
-
+            <p>Start your digital banking journey with NovaBank today.</p>
             <div class="brand-features">
                 <p>✓ Unique account number</p>
                 <p>✓ Instant virtual debit card</p>
                 <p>✓ Easy account management</p>
                 <p>✓ Credit and debit notifications</p>
+                <p>✓ Simulated loans and insurance</p>
             </div>
-
-            <small>AWS & DevOps Portfolio Project</small>
+            <small>AWS &amp; DevOps Portfolio Project</small>
         </section>
-
         <section class="auth-panel">
             <div class="auth-card">
-
                 <span class="eyebrow">GET STARTED</span>
                 <h2>Create your account</h2>
                 <p>Join the NovaBank digital experience.</p>
-
                 <form id="registerForm">
-
                     <label for="full_name">Full name</label>
-                    <input type="text" id="full_name"
-                           maxlength="100"
-                           placeholder="Enter your name"
-                           required>
-
+                    <input type="text" id="full_name" maxlength="100" autocomplete="name" placeholder="Enter your name" required>
                     <label for="email">Email address</label>
-                    <input type="email" id="email"
-                           maxlength="150"
-                           placeholder="Enter your email"
-                           required>
-
+                    <input type="email" id="email" maxlength="150" autocomplete="email" placeholder="Enter your email" required>
+                    <label for="phone_number">Mobile number (optional)</label>
+                    <input type="tel" id="phone_number" inputmode="numeric" pattern="[0-9]{10,15}" maxlength="15" placeholder="10–15 digits; use demo data">
                     <label for="password">Password</label>
-                    <input type="password" id="password"
-                           minlength="8" maxlength="128"
-                           autocomplete="new-password"
-                           placeholder="Minimum 8 characters"
-                           required>
-
-                    <button type="submit" class="primary-btn">
-                        Create Account
-                    </button>
-
-                    <p id="message" role="status"></p>
-
+                    <input type="password" id="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="Minimum 8 characters" required>
+                    <button type="button" id="togglePassword" class="secondary-btn" aria-controls="password" aria-pressed="false">Show password</button>
+                    <button type="submit" class="primary-btn">Create Account</button>
+                    <p id="message" role="status" aria-live="polite"></p>
                 </form>
-
-                <p class="auth-link">
-                    Already have an account?
-                    <a href="index.html">Sign in</a>
-                </p>
-
-                <div class="demo-notice">
-                    Demo application. Do not use real
-                    banking credentials or sensitive data.
-                </div>
-
+                <p class="auth-link">Already have an account? <a href="index.html">Sign in</a></p>
+                <div class="demo-notice">Demo application. Do not use real banking credentials or sensitive data. Use a test email you control for receipt testing.</div>
             </div>
         </section>
-
     </div>
-
     <script src="script.js"></script>
 </body>
 </html>
