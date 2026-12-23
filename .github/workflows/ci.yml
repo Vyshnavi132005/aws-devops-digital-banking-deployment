@@ -1,0 +1,48 @@
+name: NovaBank CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Dependencies
+        run: pip install -r backend/requirements.txt
+
+      - name: Python Validation
+        run: python -m compileall -q backend
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: JavaScript Validation
+        run: |
+          node --check frontend/script.js
+          node --check frontend/dashboard.js
+
+      - name: Security Scanning
+        run: |
+          pip install bandit
+          bandit -r backend -ll
+
+      - name: CI Completed
+        run: echo "NovaBank validation successful"
