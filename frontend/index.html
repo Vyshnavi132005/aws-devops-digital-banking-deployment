@@ -2,77 +2,265 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NovaBank | Digital Banking</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaBank | Smart Banking. Simplified.</title>
+<link rel="stylesheet" href="home.css">
 </head>
-<body class="auth-page">
+<body>
 
-    <div class="auth-layout">
+<header class="header">
+    <nav class="navbar">
+        <a href="index.html" class="logo">NovaBank<span>.</span></a>
 
-        <section class="brand-panel">
-            <div class="brand">NovaBank</div>
-            <span class="eyebrow">DIGITAL BANKING</span>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#services">Banking</a>
+            <a href="#loans">Loans</a>
+            <a href="#insurance">Insurance</a>
+            <a href="#about">About</a>
+        </div>
 
-            <h1>Smart Banking.<br>Simplified.</h1>
+        <div class="nav-actions">
+            <a href="login.html" class="outline-btn">Sign In</a>
+            <a href="register.html" class="gold-btn">Open Account</a>
+        </div>
+    </nav>
+</header>
 
-            <p>Experience modern digital banking with
-               a simple and intuitive platform.</p>
+<main>
 
-            <div class="brand-features">
-                <p>✓ Instant digital account creation</p>
-                <p>✓ Virtual debit card</p>
-                <p>✓ Seamless fund transfers</p>
-                <p>✓ Transaction email alerts</p>
-            </div>
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="eyebrow">THE FUTURE OF DIGITAL BANKING</span>
 
-            <small>AWS & DevOps Portfolio Project</small>
-        </section>
+        <h1>Bank smarter.<br>
+        <span>Live better.</span></h1>
 
-        <section class="auth-panel">
-            <div class="auth-card">
+        <p>
+            Experience a smarter way to manage your money.
+            Seamless transfers, digital accounts, virtual cards
+            and personalized banking — all in one place.
+        </p>
 
-                <span class="eyebrow">WELCOME BACK</span>
-                <h2>Sign in to NovaBank</h2>
-                <p>Access your digital banking account.</p>
+        <div class="hero-actions">
+            <a href="register.html" class="gold-btn">Get Started →</a>
+            <a href="login.html" class="outline-btn">Access My Account</a>
+        </div>
 
-                <form id="loginForm">
-
-                    <label for="email">Email address</label>
-                    <input type="email" id="email"
-                           placeholder="Enter your email"
-                           autocomplete="email" required>
-
-                    <label for="password">Password</label>
-                    <input type="password" id="password"
-                           placeholder="Enter your password"
-                           autocomplete="current-password"
-                           required>
-
-                    <button type="submit" class="primary-btn">
-                        Sign In
-                    </button>
-
-                    <p id="message" role="status"></p>
-
-                </form>
-
-                <p class="auth-link">
-                    New to NovaBank?
-                    <a href="register.html">Create an account</a>
-                </p>
-
-                <div class="demo-notice">
-                    Educational banking simulation.
-                    No real money or banking services.
-                </div>
-
-            </div>
-        </section>
-
+        <div class="hero-note">
+            Digital banking simulation · No real money
+        </div>
     </div>
 
-    <script src="script.js"></script>
+    <div class="hero-visual">
+        <div class="glow"></div>
+
+        <div class="bank-card">
+            <div class="card-top">
+                <strong>NovaBank.</strong>
+                <span>PLATINUM</span>
+            </div>
+
+            <div class="chip"></div>
+
+            <div class="card-number">
+                XXXX XXXX XXXX 2026
+            </div>
+
+            <div class="card-bottom">
+                <div>
+                    <small>CARD HOLDER</small>
+                    <p>DEMO CUSTOMER</p>
+                </div>
+                <div>
+                    <small>VALID THRU</small>
+                    <p>12/31</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="floating-box">
+            <span class="success-icon">✓</span>
+            <div>
+                <strong>Transaction successful</strong>
+                <small>Instant digital banking</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="highlights">
+    <div>
+        <h2>24/7</h2>
+        <p>Digital Access</p>
+    </div>
+    <div>
+        <h2>100%</h2>
+        <p>Simulated Banking</p>
+    </div>
+    <div>
+        <h2>Instant</h2>
+        <p>Account Transfers</p>
+    </div>
+    <div>
+        <h2>Digital</h2>
+        <p>Transaction Receipts</p>
+    </div>
+</section>
+
+<section class="section" id="services">
+    <div class="section-heading">
+        <span class="eyebrow">OUR BANKING SERVICES</span>
+        <h2>Everything you need to bank better.</h2>
+        <p>Discover banking designed around your everyday needs.</p>
+    </div>
+
+    <div class="services-grid">
+
+        <article class="service-card">
+            <span class="service-icon">₹</span>
+            <h3>Digital Accounts</h3>
+            <p>Create and manage your simulated bank account online.</p>
+            <a href="register.html">Open Account →</a>
+        </article>
+
+        <article class="service-card">
+            <span class="service-icon">↗</span>
+            <h3>Fund Transfers</h3>
+            <p>Transfer funds between NovaBank customer accounts.</p>
+            <a href="login.html">Transfer Money →</a>
+        </article>
+
+        <article class="service-card">
+            <span class="service-icon">▤</span>
+            <h3>Virtual Debit Cards</h3>
+            <p>Access your simulated virtual debit card instantly.</p>
+            <a href="login.html">View Card →</a>
+        </article>
+
+        <article class="service-card">
+            <span class="service-icon">↓</span>
+            <h3>Deposits & Withdrawals</h3>
+            <p>Manage your balance and review transaction activity.</p>
+            <a href="login.html">Manage Funds →</a>
+        </article>
+
+        <article class="service-card">
+            <span class="service-icon">✉</span>
+            <h3>Email Notifications</h3>
+            <p>Receive transaction receipts through configured email services.</p>
+            <a href="login.html">View Account →</a>
+        </article>
+
+        <article class="service-card">
+            <span class="service-icon">☷</span>
+            <h3>Transaction History</h3>
+            <p>Track your deposits, transfers and payment history.</p>
+            <a href="login.html">View Transactions →</a>
+        </article>
+
+    </div>
+</section>
+
+<section class="feature-section" id="loans">
+    <div>
+        <span class="eyebrow">PLAN YOUR FUTURE</span>
+        <h2>Financial possibilities.<br>Made simpler.</h2>
+        <p>Explore simulated loan applications, repayments and LIC premium payments through your digital account.</p>
+        <a href="login.html" class="gold-btn">Explore Loans →</a>
+    </div>
+
+    <div class="feature-list">
+        <article>
+            <h3>Personal Loans</h3>
+            <p>Submit a simulated loan application.</p>
+        </article>
+        <article>
+            <h3>EMI Repayments</h3>
+            <p>Manage repayments for active demo loans.</p>
+        </article>
+        <article>
+            <h3>LIC Premium Payments</h3>
+            <p>Record simulated insurance premium payments.</p>
+        </article>
+    </div>
+</section>
+
+<section class="section" id="insurance">
+    <div class="section-heading">
+        <span class="eyebrow">PROTECT WHAT MATTERS</span>
+        <h2>Explore insurance services.</h2>
+        <p>Discover simulated coverage options.</p>
+    </div>
+
+    <div class="services-grid insurance-grid">
+        <article class="service-card">
+            <span class="service-icon">♡</span>
+            <h3>Life Insurance</h3>
+            <p>Explore demo financial protection plans.</p>
+            <a href="login.html">Explore Plans →</a>
+        </article>
+
+        <article class="service-card">
+            <span class="service-icon">+</span>
+            <h3>Health Insurance</h3>
+            <p>Discover simulated healthcare coverage.</p>
+            <a href="login.html">Explore Plans →</a>
+        </article>
+
+        <article class="service-card">
+            <span class="service-icon">◇</span>
+            <h3>Vehicle Insurance</h3>
+            <p>Explore demo vehicle protection policies.</p>
+            <a href="login.html">Explore Plans →</a>
+        </article>
+    </div>
+</section>
+
+<section class="about-section" id="about">
+    <span class="eyebrow">ABOUT NOVABANK</span>
+    <h2>Modern banking.<br>Powered by cloud technology.</h2>
+    <p>
+        NovaBank is an educational digital banking application
+        designed to demonstrate cloud deployment, containerized
+        applications, database integration and DevOps practices.
+    </p>
+    <div class="tech-tags">
+        <span>AWS</span>
+        <span>Docker</span>
+        <span>Python</span>
+        <span>MySQL</span>
+        <span>Nginx</span>
+    </div>
+</section>
+
+<section class="cta-section">
+    <h2>Your digital banking journey starts here.</h2>
+    <p>Experience NovaBank today.</p>
+    <a href="register.html" class="gold-btn">Create Your Account →</a>
+</section>
+
+</main>
+
+<footer>
+    <div class="footer-content">
+        <div>
+            <h2 class="logo">NovaBank<span>.</span></h2>
+            <p>Smart Banking. Simplified.</p>
+        </div>
+        <div>
+            <a href="#services">Banking Services</a>
+            <a href="#about">About NovaBank</a>
+            <a href="login.html">Customer Login</a>
+        </div>
+    </div>
+    <hr>
+    <p class="copyright">
+        © 2026 NovaBank. Educational demonstration only.
+        No real financial transactions or banking services.
+    </p>
+</footer>
+
 </body>
 </html>
