@@ -1,14 +1,425 @@
+
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NovaBank | Dashboard</title><link rel="stylesheet" href="style.css"></head>
-<body class="dashboard-page"><aside class="sidebar"><div class="brand">NovaBank</div><p class="sidebar-caption">DIGITAL BANKING</p><nav><a href="#overview">Overview</a><a href="#deposit">Deposit</a><a href="#withdraw">Withdraw</a><a href="#transfer">Fund transfer</a><a href="#loans">Loans & repayments</a><a href="#lic">LIC payments</a><a href="#insurance">Insurance</a><a href="#history">Transactions</a><a href="#profile">My profile</a><a href="#virtual-card">Virtual card</a></nav><button id="logoutBtn" class="logout-btn">Sign Out</button></aside>
-<main class="main-content" id="overview"><header class="dashboard-header"><div><span class="eyebrow">ACCOUNT OVERVIEW</span><h1>Welcome, <span id="customerName">Customer</span></h1><p>Smart Banking. Simplified.</p></div><span class="status-badge">DEMO ACCOUNT</span></header>
-<div class="summary-grid"><section class="balance-card"><p>Available Balance</p><h2 id="balance">₹0.00</h2><p>Account Number</p><strong id="accountNumber">Loading...</strong><p id="customerEmail"></p></section><section class="virtual-card" id="virtual-card"><div class="card-top"><strong>NovaBank</strong><span>VIRTUAL DEBIT</span></div><div class="chip"></div><h3 id="cardNumber">XXXX XXXX XXXX XXXX</h3><div class="card-bottom"><div><small>CARD HOLDER</small><p id="cardHolder">CUSTOMER</p></div><div><small>VALID THRU</small><p id="expiryDate">--/----</p></div></div><small id="cardStatus"></small></section></div>
-<h2 class="section-title">Quick Transactions</h2><div class="operations-grid">
-<section class="operation-card" id="deposit"><span class="operation-icon credit">+</span><h3>Deposit Money</h3><form id="depositForm"><label for="depositAmount">Amount (INR)</label><input type="number" id="depositAmount" min="0.01" max="1000000" step="0.01" required><button class="primary-btn" type="submit">Deposit Money</button></form></section>
-<section class="operation-card" id="withdraw"><span class="operation-icon debit">−</span><h3>Withdraw Money</h3><form id="withdrawForm"><label for="withdrawAmount">Amount (INR)</label><input type="number" id="withdrawAmount" min="0.01" max="1000000" step="0.01" required><button class="primary-btn" type="submit">Withdraw Money</button></form></section>
-<section class="operation-card" id="transfer"><span class="operation-icon transfer">↗</span><h3>Fund Transfer</h3><form id="transferForm"><label for="recipientAccount">Recipient account</label><input id="recipientAccount" pattern="[0-9]{12}" inputmode="numeric" required><label for="transferAmount">Amount (INR)</label><input type="number" id="transferAmount" min="0.01" max="1000000" step="0.01" required><button class="primary-btn" type="submit">Fund Transfer</button></form></section>
-</div><p id="message" role="status"></p><h2 class="section-title" id="loans">Loans & repayments</h2><div class="operations-grid"><section class="operation-card"><h3>Apply for a demo loan</h3><p>Applications remain pending until demo approval.</p><form id="loanForm"><label for="loanType">Loan type</label><select id="loanType"><option>Personal</option><option>Home</option><option>Education</option><option>Vehicle</option></select><label for="loanAmount">Principal (INR)</label><input id="loanAmount" type="number" min="0.01" max="1000000" step="0.01" required><label for="loanTenure">Tenure (months)</label><select id="loanTenure"><option>6</option><option>12</option><option>24</option><option>36</option><option>60</option></select><button class="primary-btn" type="submit">Apply</button></form></section><section class="operation-card"><h3>Loan repayment</h3><form id="repayForm"><label for="loanId">Active loan</label><select id="loanId" required><option value="">No active loans</option></select><label for="repayAmount">Repayment (INR)</label><input id="repayAmount" type="number" min="0.01" max="1000000" step="0.01" required><button class="primary-btn" type="submit">Pay installment</button></form></section><section class="operation-card"><h3>My loans</h3><div id="loanList" aria-live="polite">Loading...</div></section></div>
-<h2 class="section-title">Payments & protection</h2><div class="operations-grid"><section class="operation-card" id="lic"><h3>LIC premium (demo)</h3><p>Use a fictional policy reference only.</p><form id="licForm"><label for="licPolicy">Demo policy reference</label><input id="licPolicy" placeholder="DEMO-12345" pattern="DEMO-.+" maxlength="50" required><label for="licAmount">Premium (INR)</label><input id="licAmount" type="number" min="0.01" max="1000000" step="0.01" required><button class="primary-btn" type="submit">Pay demo premium</button></form></section><section class="operation-card" id="insurance"><h3>Demo insurance plans</h3><form id="insuranceForm"><label for="insuranceType">Plan and premium</label><select id="insuranceType"><option value="Life">Life — ₹500</option><option value="Health">Health — ₹300</option><option value="Vehicle">Vehicle — ₹250</option><option value="Account">Account — ₹100</option></select><p>No actual insurance coverage is provided.</p><button class="primary-btn" type="submit">Purchase demo policy</button></form></section><section class="operation-card"><h3>My demo policies</h3><div id="policyList" aria-live="polite">Loading...</div></section></div>
-<section class="history-card" id="history"><h2>Transaction History</h2><label for="transactionFilter">Filter transactions</label><select id="transactionFilter"><option value="ALL">All transactions</option><option value="CREDIT">Credits</option><option value="DEBIT">Debits</option></select><div class="table-wrapper"><table><thead><tr><th>Date</th><th>Transaction ID</th><th>Type</th><th>Amount</th><th>Balance</th><th>Status</th></tr></thead><tbody id="transactionBody"></tbody></table></div></section>
-<section class="history-card" id="profile"><h2>My profile</h2><form id="profileForm"><label for="profileEmail">Email</label><input type="email" id="profileEmail" maxlength="150" required><label for="profilePhone">Mobile number (optional)</label><input id="profilePhone" inputmode="numeric" pattern="[0-9]{10,15}"><label for="profilePassword">Current password</label><input type="password" id="profilePassword" autocomplete="current-password" required><button class="primary-btn" type="submit">Update profile</button></form></section><footer>NovaBank | AWS & DevOps Portfolio Project | Simulated banking only</footer></main>
-<dialog id="receiptDialog"><div class="receipt-check" aria-hidden="true">✓</div><h2>Transaction successful</h2><p id="receiptAmount"></p><p id="receiptId"></p><p id="receiptEmail"></p><form method="dialog"><button class="primary-btn">Done</button></form></dialog><script src="script.js"></script></body></html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NovaBank | Premium Banking Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body class="dashboard-page">
+
+<aside class="sidebar" id="sidebar">
+    <div class="brand">NovaBank<span>.</span></div>
+    <p class="sidebar-caption">PREMIUM DIGITAL BANKING</p>
+
+    <nav>
+        <small class="nav-label">GENERAL</small>
+        <a href="#overview"><i>◈</i><span>Overview</span></a>
+        <a href="#deposit"><i>＋</i><span>Deposit</span></a>
+        <a href="#withdraw"><i>−</i><span>Withdraw</span></a>
+        <a href="#transfer"><i>↗</i><span>Fund Transfer</span></a>
+        <a href="#history"><i>☷</i><span>Transactions</span></a>
+
+        <small class="nav-label">FINANCIAL SERVICES</small>
+        <a href="#loans"><i>▤</i><span>Loans & EMI</span></a>
+        <a href="#lic"><i>₹</i><span>LIC Payments</span></a>
+        <a href="#insurance"><i>◇</i><span>Insurance</span></a>
+
+        <small class="nav-label">ACCOUNT</small>
+        <a href="#profile"><i>○</i><span>My Profile</span></a>
+        <a href="#virtual-card"><i>▱</i><span>Virtual Card</span></a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="demo-label">Educational Banking Demo</div>
+        <button id="logoutBtn" class="logout-btn">Sign Out</button>
+    </div>
+</aside>
+
+<main class="main-content" id="overview">
+
+    <header class="topbar">
+        <div class="topbar-left">
+            <button id="sidebarToggle" class="icon-btn"
+                    aria-label="Toggle sidebar">☰</button>
+            <strong>Account Overview</strong>
+        </div>
+
+        <div class="topbar-right">
+            <span id="todayDate" class="today-date"></span>
+            <button id="themeToggle" class="icon-btn"
+                    aria-label="Toggle dark mode">☾</button>
+            <a href="#profile" class="avatar" id="profileAvatar"
+               aria-label="My profile">NB</a>
+        </div>
+    </header>
+
+    <header class="dashboard-header">
+        <div>
+            <span class="eyebrow">YOUR FINANCIAL SPACE</span>
+            <h1>Welcome back, <span id="customerName">Customer</span></h1>
+            <p>Manage your finances with confidence.</p>
+        </div>
+        <span class="status-badge">DEMO ACCOUNT</span>
+    </header>
+
+    <div class="summary-grid">
+
+        <section class="balance-card">
+            <div class="balance-top">
+                <span>Available Balance</span>
+                <button id="balanceToggle" class="glass-btn"
+                        aria-pressed="false">Hide</button>
+            </div>
+
+            <h2 id="balance">₹0.00</h2>
+
+            <div class="account-details">
+                <small>ACCOUNT NUMBER</small>
+                <div class="account-line">
+                    <strong id="accountNumber">Loading...</strong>
+                    <button id="copyAccount" class="glass-btn">Copy</button>
+                </div>
+                <p id="customerEmail"></p>
+            </div>
+
+            <span class="card-decoration"></span>
+        </section>
+
+        <section class="virtual-card" id="virtual-card">
+            <div class="card-top">
+                <strong>NovaBank.</strong>
+                <span>PLATINUM DEBIT</span>
+            </div>
+
+            <div class="chip"></div>
+            <h3 id="cardNumber">XXXX XXXX XXXX XXXX</h3>
+
+            <div class="card-bottom">
+                <div>
+                    <small>CARD HOLDER</small>
+                    <p id="cardHolder">CUSTOMER</p>
+                </div>
+                <div>
+                    <small>VALID THRU</small>
+                    <p id="expiryDate">--/----</p>
+                </div>
+            </div>
+
+            <small id="cardStatus"></small>
+        </section>
+    </div>
+
+    <div class="quick-actions">
+        <a href="#deposit"><i>＋</i>Deposit</a>
+        <a href="#withdraw"><i>−</i>Withdraw</a>
+        <a href="#transfer"><i>↗</i>Transfer</a>
+        <a href="#lic"><i>₹</i>Pay Premium</a>
+        <a href="#history"><i>☷</i>History</a>
+    </div>
+
+    <h2 class="section-title">Financial Overview</h2>
+
+    <div class="statistics-grid">
+        <article class="stat-card">
+            <span class="stat-icon credit">↙</span>
+            <p>Total Credits</p>
+            <h3 id="totalCredits">₹0.00</h3>
+            <small>Loaded successful transactions</small>
+        </article>
+
+        <article class="stat-card">
+            <span class="stat-icon debit">↗</span>
+            <p>Total Debits</p>
+            <h3 id="totalDebits">₹0.00</h3>
+            <small>Loaded successful transactions</small>
+        </article>
+
+        <article class="stat-card">
+            <span class="stat-icon transfer">☷</span>
+            <p>Transactions</p>
+            <h3 id="transactionCount">0</h3>
+            <small>Successful records loaded</small>
+        </article>
+    </div>
+
+    <div class="analytics-grid">
+        <section class="analytics-card">
+            <h3>Cash Flow Overview</h3>
+            <p>Credits and debits from available transaction history.</p>
+
+            <div id="cashflowChart" class="cashflow-chart">
+                Loading transaction data...
+            </div>
+
+            <div class="chart-legend">
+                <span><i class="legend-credit"></i> Credits</span>
+                <span><i class="legend-debit"></i> Debits</span>
+            </div>
+        </section>
+
+        <section class="analytics-card">
+            <h3>Financial Services</h3>
+            <p>Manage your financial needs.</p>
+
+            <a class="service-link" href="#loans">
+                <span>Loans & Repayments</span><strong>›</strong>
+            </a>
+            <a class="service-link" href="#insurance">
+                <span>Insurance Policies</span><strong>›</strong>
+            </a>
+            <a class="service-link" href="#lic">
+                <span>LIC Premium Payments</span><strong>›</strong>
+            </a>
+            <a class="service-link" href="#profile">
+                <span>Account Settings</span><strong>›</strong>
+            </a>
+        </section>
+    </div>
+
+    <h2 class="section-title">Quick Transactions</h2>
+
+    <div class="operations-grid">
+
+        <section class="operation-card" id="deposit">
+            <span class="operation-icon credit">+</span>
+            <h3>Deposit Money</h3>
+            <form id="depositForm">
+                <label for="depositAmount">Amount (INR)</label>
+                <input type="number" id="depositAmount"
+                       min="0.01" max="1000000" step="0.01" required>
+                <button class="primary-btn" type="submit">Deposit Money</button>
+            </form>
+        </section>
+
+        <section class="operation-card" id="withdraw">
+            <span class="operation-icon debit">−</span>
+            <h3>Withdraw Money</h3>
+            <form id="withdrawForm">
+                <label for="withdrawAmount">Amount (INR)</label>
+                <input type="number" id="withdrawAmount"
+                       min="0.01" max="1000000" step="0.01" required>
+                <button class="primary-btn" type="submit">Withdraw Money</button>
+            </form>
+        </section>
+
+        <section class="operation-card" id="transfer">
+            <span class="operation-icon transfer">↗</span>
+            <h3>Fund Transfer</h3>
+            <form id="transferForm">
+                <label for="recipientAccount">Recipient account</label>
+                <input id="recipientAccount" pattern="[0-9]{12}"
+                       inputmode="numeric" required>
+                <label for="transferAmount">Amount (INR)</label>
+                <input type="number" id="transferAmount"
+                       min="0.01" max="1000000" step="0.01" required>
+                <button class="primary-btn" type="submit">Fund Transfer</button>
+            </form>
+        </section>
+
+    </div>
+
+    <p id="message" role="status"></p>
+
+    <h2 class="section-title" id="loans">Loans & Repayments</h2>
+
+    <div class="operations-grid">
+
+        <section class="operation-card">
+            <span class="operation-icon transfer">▤</span>
+            <h3>Apply for a Loan</h3>
+            <p>Applications remain pending until demo approval.</p>
+
+            <form id="loanForm">
+                <label for="loanType">Loan type</label>
+                <select id="loanType">
+                    <option>Personal</option>
+                    <option>Home</option>
+                    <option>Education</option>
+                    <option>Vehicle</option>
+                </select>
+
+                <label for="loanAmount">Principal (INR)</label>
+                <input id="loanAmount" type="number"
+                       min="0.01" max="1000000" step="0.01" required>
+
+                <label for="loanTenure">Tenure (months)</label>
+                <select id="loanTenure">
+                    <option>6</option>
+                    <option>12</option>
+                    <option>24</option>
+                    <option>36</option>
+                    <option>60</option>
+                </select>
+
+                <button class="primary-btn" type="submit">Apply for Loan</button>
+            </form>
+        </section>
+
+        <section class="operation-card">
+            <span class="operation-icon credit">₹</span>
+            <h3>Loan Repayment</h3>
+
+            <form id="repayForm">
+                <label for="loanId">Active loan</label>
+                <select id="loanId" required>
+                    <option value="">No active loans</option>
+                </select>
+
+                <label for="repayAmount">Repayment (INR)</label>
+                <input id="repayAmount" type="number"
+                       min="0.01" max="1000000" step="0.01" required>
+
+                <button class="primary-btn" type="submit">Pay Installment</button>
+            </form>
+        </section>
+
+        <section class="operation-card">
+            <span class="operation-icon transfer">☷</span>
+            <h3>My Loans</h3>
+            <div id="loanList" aria-live="polite">Loading...</div>
+        </section>
+
+    </div>
+
+    <h2 class="section-title">Payments & Protection</h2>
+
+    <div class="operations-grid">
+
+        <section class="operation-card" id="lic">
+            <span class="operation-icon credit">₹</span>
+            <h3>LIC Premium Payment</h3>
+            <p>Use a fictional policy reference only.</p>
+
+            <form id="licForm">
+                <label for="licPolicy">Demo policy reference</label>
+                <input id="licPolicy" placeholder="DEMO-12345"
+                       pattern="DEMO-.+" maxlength="50" required>
+
+                <label for="licAmount">Premium (INR)</label>
+                <input id="licAmount" type="number"
+                       min="0.01" max="1000000" step="0.01" required>
+
+                <button class="primary-btn" type="submit">Pay Demo Premium</button>
+            </form>
+        </section>
+
+        <section class="operation-card" id="insurance">
+            <span class="operation-icon transfer">◇</span>
+            <h3>Insurance Plans</h3>
+
+            <form id="insuranceForm">
+                <label for="insuranceType">Plan and premium</label>
+                <select id="insuranceType">
+                    <option value="Life">Life — ₹500</option>
+                    <option value="Health">Health — ₹300</option>
+                    <option value="Vehicle">Vehicle — ₹250</option>
+                    <option value="Account">Account — ₹100</option>
+                </select>
+
+                <p>No actual insurance coverage is provided.</p>
+                <button class="primary-btn" type="submit">Purchase Demo Policy</button>
+            </form>
+        </section>
+
+        <section class="operation-card">
+            <span class="operation-icon transfer">☷</span>
+            <h3>My Policies</h3>
+            <div id="policyList" aria-live="polite">Loading...</div>
+        </section>
+
+    </div>
+
+    <section class="history-card" id="history">
+
+        <div class="section-header">
+            <div>
+                <h2>Transaction History</h2>
+                <p>Search, filter and export your transactions.</p>
+            </div>
+            <button id="exportCSV" class="secondary-btn">Download CSV</button>
+        </div>
+
+        <div class="filter-bar">
+            <div>
+                <label for="transactionSearch">Search transactions</label>
+                <input id="transactionSearch" type="search"
+                       placeholder="Search by ID, type or amount">
+            </div>
+
+            <div>
+                <label for="transactionFilter">Transaction type</label>
+                <select id="transactionFilter">
+                    <option value="ALL">All transactions</option>
+                    <option value="CREDIT">Credits</option>
+                    <option value="DEBIT">Debits</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Transaction ID</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                        <th>Balance</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="transactionBody"></tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <section class="history-card" id="profile">
+        <h2>My Profile</h2>
+        <p>Manage your personal account information.</p>
+
+        <form id="profileForm">
+            <label for="profileEmail">Email address</label>
+            <input type="email" id="profileEmail" maxlength="150" required>
+
+            <label for="profilePhone">Mobile number (optional)</label>
+            <input id="profilePhone" inputmode="numeric"
+                   pattern="[0-9]{10,15}">
+
+            <label for="profilePassword">Current password</label>
+            <input type="password" id="profilePassword"
+                   autocomplete="current-password" required>
+
+            <button class="primary-btn" type="submit">Update Profile</button>
+        </form>
+    </section>
+
+    <footer>
+        NovaBank | AWS & DevOps Portfolio Project |
+        Educational simulation. No real financial transactions.
+    </footer>
+
+</main>
+
+<dialog id="receiptDialog">
+    <div class="receipt-check" aria-hidden="true">✓</div>
+    <h2>Transaction Successful</h2>
+    <p id="receiptAmount"></p>
+    <p id="receiptId"></p>
+    <p id="receiptEmail"></p>
+    <form method="dialog">
+        <button class="primary-btn">Done</button>
+    </form>
+</dialog>
+
+<div id="dashboardToast" role="status" hidden></div>
+
+<script src="script.js"></script>
+<script src="dashboard.js"></script>
+
+</body>
+</html>
